@@ -1,0 +1,22 @@
+# Development database only. The app runs with `pnpm dev`.
+name: agentpulse-dev
+
+services:
+  db:
+    image: postgres:16.16-alpine3.24
+    environment:
+      POSTGRES_USER: agentpulse
+      POSTGRES_PASSWORD: agentpulse
+      POSTGRES_DB: agentpulse
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - devdata:/var/lib/postgresql/data
+      - ./init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentpulse"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  devdata:

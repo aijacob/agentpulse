@@ -1,0 +1,43 @@
+# AgentPulse
+
+> AgentPulse is an open-source, self-hosted observability platform for AI agents and LLM applications. It records every agent execution as a trace of agent, LLM, tool, retrieval and HTTP spans, with token usage, cost, latency and errors, and adds dashboards, grouped errors, a live activity stream and alerts. It runs as one Next.js service plus PostgreSQL (Docker Compose), is licensed under Apache-2.0, and was created and is maintained by Athul Iyju Jacob.
+
+Key facts:
+
+- Install: `git clone https://github.com/aijacob/agentpulse.git && cd agentpulse && docker compose up -d`, then open http://localhost:3000.
+- SDKs: TypeScript (`@agentpulse/sdk`) and Python (`agentpulse`), both with OpenAI and Anthropic integrations; Python also has a LangChain callback handler that works with LangGraph.
+- OpenTelemetry: OTLP/HTTP JSON at `/api/v1/otlp/v1/traces`, mapping GenAI semantic conventions (`gen_ai.*`).
+- HTTP ingestion API: `POST /api/v1/ingest` with a project API key.
+- Costs: provider-reported and estimated costs are stored separately; estimates use model prices configured per project (no prices are bundled).
+- Privacy: server-side redaction before storage, optional payload capture, retention, export and delete.
+- Status: v0.1 alpha. npm and PyPI packages are not published yet; install the SDKs from the repository.
+
+## Docs
+
+- [README](https://github.com/aijacob/agentpulse/blob/main/README.md): overview, quick start, SDK examples
+- [Architecture](https://github.com/aijacob/agentpulse/blob/main/docs/architecture.md): components, data model, decisions
+- [API reference](https://github.com/aijacob/agentpulse/blob/main/docs/api.md): ingestion, OTLP and management endpoints
+- [Configuration](https://github.com/aijacob/agentpulse/blob/main/docs/configuration.md): environment variables
+- [Deployment](https://github.com/aijacob/agentpulse/blob/main/docs/deployment.md): production checklist, reverse proxy, hardening
+- [FAQ](https://github.com/aijacob/agentpulse/blob/main/docs/faq.md)
+
+## Integration guides
+
+- [OpenAI](https://github.com/aijacob/agentpulse/blob/main/docs/integrations/openai.md)
+- [Anthropic](https://github.com/aijacob/agentpulse/blob/main/docs/integrations/anthropic.md)
+- [LangChain](https://github.com/aijacob/agentpulse/blob/main/docs/integrations/langchain.md)
+- [LangGraph](https://github.com/aijacob/agentpulse/blob/main/docs/integrations/langgraph.md)
+- [OpenTelemetry](https://github.com/aijacob/agentpulse/blob/main/docs/integrations/opentelemetry.md)
+- [Custom agents and the HTTP API](https://github.com/aijacob/agentpulse/blob/main/docs/integrations/custom-agents.md)
+
+## SDK references
+
+- [TypeScript SDK](https://github.com/aijacob/agentpulse/blob/main/packages/sdk-typescript/README.md)
+- [Python SDK](https://github.com/aijacob/agentpulse/blob/main/sdks/python/README.md)
+
+## Optional
+
+- [Security policy](https://github.com/aijacob/agentpulse/blob/main/SECURITY.md)
+- [Threat model](https://github.com/aijacob/agentpulse/blob/main/docs/security/threat-model.md)
+- [Roadmap](https://github.com/aijacob/agentpulse/blob/main/ROADMAP.md)
+- [Changelog](https://github.com/aijacob/agentpulse/blob/main/CHANGELOG.md)

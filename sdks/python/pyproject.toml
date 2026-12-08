@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentpulse"
+version = "0.1.0"
+description = "Python SDK for AgentPulse: open-source, self-hosted observability for AI agents and LLM apps. Trace agents, LLM and tool calls, tokens and costs. OpenAI, Anthropic, LangChain and LangGraph integrations."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Athul Iyju Jacob" }]
+maintainers = [{ name = "Athul Iyju Jacob" }]
+keywords = ["ai-agents", "agent-observability", "llm-observability", "llm-monitoring", "llmops", "observability", "tracing", "opentelemetry", "openai", "anthropic", "langchain", "langgraph", "token-usage", "cost-tracking", "monitoring", "self-hosted"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: System :: Monitoring",
+  "Topic :: System :: Logging",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Framework :: AsyncIO",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "langchain-core>=0.2", "ruff>=0.6", "mypy>=1.10"]
+
+[project.urls]
+Homepage = "https://github.com/aijacob/agentpulse"
+Documentation = "https://github.com/aijacob/agentpulse/tree/main/sdks/python#readme"
+Changelog = "https://github.com/aijacob/agentpulse/blob/main/CHANGELOG.md"
+Source = "https://github.com/aijacob/agentpulse/tree/main/sdks/python"
+Issues = "https://github.com/aijacob/agentpulse/issues"
+Author = "https://www.athuliyjujacob.com"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agentpulse"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true

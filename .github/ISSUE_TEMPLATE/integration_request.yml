@@ -1,0 +1,26 @@
+name: Integration request
+description: Ask for support for a framework, provider or exporter.
+labels: ["integration", "needs-triage"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Framework or provider
+      placeholder: "CrewAI, AutoGen, Vercel AI SDK, Bedrock, ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Python, TypeScript, Other]
+  - type: textarea
+    id: today
+    attributes:
+      label: How are you instrumenting it today?
+      description: For example manual spans or OpenTelemetry.
+  - type: textarea
+    id: needs
+    attributes:
+      label: What should be captured?
+      description: Model calls, tools, agent steps, token usage, ...

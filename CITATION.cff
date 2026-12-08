@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use AgentPulse in your work, please cite it as below."
+title: "AgentPulse: open-source observability for AI agents"
+abstract: "AgentPulse is an open-source, self-hosted observability platform for AI agents and LLM applications: execution tracing, LLM monitoring, cost analytics, error grouping and alerting."
+type: software
+authors:
+  - given-names: Athul Iyju
+    family-names: Jacob
+    website: "https://www.athuliyjujacob.com"
+repository-code: "https://github.com/aijacob/agentpulse"
+url: "https://github.com/aijacob/agentpulse"
+license: Apache-2.0
+version: 0.1.0
+keywords:
+  - ai-agents
+  - agent-observability
+  - llm-observability
+  - llm-monitoring
+  - llmops
+  - tracing
+  - opentelemetry
+  - cost-tracking
+  - self-hosted

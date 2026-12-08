@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to AgentPulse are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Before 1.0, minor versions may contain breaking changes; they are called out under **Changed**.
+
+## [Unreleased]
+
+### Added
+
+- First public version, prepared for v0.1.0. Not yet tagged or released.
+- Self-hosted server (Next.js + PostgreSQL) with Docker Compose deployment.
+- Ingestion: batch JSON API (`/api/v1/ingest`) and OTLP/HTTP JSON (`/api/v1/otlp/v1/traces`) with GenAI semantic conventions; idempotent upserts; per-key rate limits and body size limits.
+- Server-side redaction, payload capture switch, payload truncation, retention, export (NDJSON) and deletion.
+- Dashboard: overview, agents, trace explorer and trace timeline, LLM usage, costs and budgets, grouped errors, live activity (SSE), alerts, integrations, API keys, settings, onboarding, demo project.
+- Alerts: failure rate, latency, budget, inactivity, token spike and repeated-error rules; Slack, Discord, email and signed webhook channels; retries and delivery log.
+- Accounts: Argon2id passwords, sessions, roles (viewer, member, admin, owner), invite links, account lockout, audit log.
+- TypeScript SDK `@agentpulse/sdk` with OpenAI and Anthropic integrations, including streaming.
+- Python SDK `agentpulse` with OpenAI, Anthropic and LangChain integrations (LangGraph works through the LangChain handler), sync and async.
+- Examples, documentation, CI, Dependabot and release workflow.
+- Integration guides for OpenAI, Anthropic, LangChain, LangGraph, OpenTelemetry and custom agents; FAQ and docs index; `llms.txt`.
+- Landing page metadata for search and link previews (OpenGraph, JSON-LD, `robots.txt`); dashboard pages are `noindex`.
+
+[Unreleased]: https://github.com/aijacob/agentpulse/commits/main

@@ -1,0 +1,2 @@
+agentpulse
+langchain-core>=0.3

@@ -1,0 +1,93 @@
+{
+  "name": "@agentpulse/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for AgentPulse: trace AI agents, LLM calls and tool calls, record tokens and costs, with OpenAI and Anthropic integrations and async context propagation.",
+  "license": "Apache-2.0",
+  "author": "Athul Iyju Jacob (https://www.athuliyjujacob.com)",
+  "homepage": "https://github.com/aijacob/agentpulse/tree/main/packages/sdk-typescript",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/agentpulse.git",
+    "directory": "packages/sdk-typescript"
+  },
+  "bugs": "https://github.com/aijacob/agentpulse/issues",
+  "keywords": [
+    "ai-agents",
+    "agent-observability",
+    "llm-observability",
+    "ai-observability",
+    "llm-monitoring",
+    "agent-monitoring",
+    "llmops",
+    "tracing",
+    "opentelemetry",
+    "openai",
+    "anthropic",
+    "langchain",
+    "llm-cost-tracking",
+    "token-usage",
+    "observability",
+    "monitoring",
+    "developer-tools",
+    "self-hosted",
+    "sdk",
+    "typescript",
+    "nodejs",
+    "streaming"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.17"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./openai": {
+      "import": {
+        "types": "./dist/integrations/openai.d.ts",
+        "default": "./dist/integrations/openai.js"
+      },
+      "require": {
+        "types": "./dist/integrations/openai.d.cts",
+        "default": "./dist/integrations/openai.cjs"
+      }
+    },
+    "./anthropic": {
+      "import": {
+        "types": "./dist/integrations/anthropic.d.ts",
+        "default": "./dist/integrations/anthropic.js"
+      },
+      "require": {
+        "types": "./dist/integrations/anthropic.d.cts",
+        "default": "./dist/integrations/anthropic.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsup": "^9.0.0",
+    "vitest": "^5.1.2"
+  }
+}

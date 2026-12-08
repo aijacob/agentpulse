@@ -1,0 +1,59 @@
+{
+  "name": "agentpulse",
+  "private": true,
+  "description": "Open-source, self-hosted observability for AI agents and LLM applications: execution tracing, LLM and tool call monitoring, token and cost tracking, error grouping and alerts.",
+  "license": "Apache-2.0",
+  "author": "Athul Iyju Jacob (https://www.athuliyjujacob.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/agentpulse.git"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @agentpulse/web dev",
+    "build": "pnpm --filter @agentpulse/sdk build && pnpm --filter @agentpulse/web build",
+    "typecheck": "pnpm --filter @agentpulse/shared --filter @agentpulse/database --filter @agentpulse/sdk --filter @agentpulse/web typecheck",
+    "lint": "eslint apps/web/src apps/web/test packages examples --max-warnings=0",
+    "test": "pnpm --filter @agentpulse/shared --filter @agentpulse/sdk --filter @agentpulse/web test",
+    "db:generate": "pnpm --filter @agentpulse/database generate",
+    "db:migrate": "pnpm --filter @agentpulse/database migrate",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.6.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-observability",
+    "llm-observability",
+    "ai-observability",
+    "llm-monitoring",
+    "agent-monitoring",
+    "llmops",
+    "tracing",
+    "opentelemetry",
+    "openai",
+    "anthropic",
+    "langchain",
+    "llm-cost-tracking",
+    "token-usage",
+    "observability",
+    "monitoring",
+    "developer-tools",
+    "self-hosted",
+    "nextjs",
+    "postgresql",
+    "dashboard"
+  ],
+  "homepage": "https://github.com/aijacob/agentpulse#readme",
+  "bugs": "https://github.com/aijacob/agentpulse/issues"
+}
