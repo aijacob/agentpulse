@@ -20,7 +20,8 @@ curl -fsS -X POST "$BASE/api/v1/ingest" \
   ]}"; echo
 
 echo "Rejects bad keys:"
-code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$BASE/api/v1/ingest" -H "Authorization: Bearer ap_live_invalid" -H "Content-Type: application/json" -d '{"batch":[{}]}')
+BAD_KEY="ap_live_invalid"  # deliberately not a real key
+code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$BASE/api/v1/ingest" -H "Authorization: Bearer $BAD_KEY" -H "Content-Type: application/json" -d '{"batch":[{}]}')
 [ "$code" = "401" ] && echo "401 as expected" || { echo "expected 401, got $code"; exit 1; }
 
 echo "Smoke test passed. Look for trace $TRACE in the dashboard."

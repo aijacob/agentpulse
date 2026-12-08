@@ -3,7 +3,10 @@
 useDefault = true
 
 [allowlist]
-description = "Fake secrets in tests that verify redaction"
+description = "Fake secrets in tests that verify redaction, and the smoke test's deliberately invalid key"
+regexes = [
+  '''ap_live_invalid''',
+]
 paths = [
   '''apps/web/test/.*\.test\.ts''',
   '''packages/shared/test/.*\.test\.ts''',

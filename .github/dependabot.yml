@@ -1,23 +1,56 @@
+# One grouped pull request per ecosystem per week, so updates arrive as a
+# handful of reviewable PRs instead of one email per package.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
     groups:
       next-react:
         patterns: ["next", "react", "react-dom", "@types/react*", "eslint-config-next"]
-      dev-tooling:
-        dependency-type: development
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Major upgrades of the toolchain need a deliberate migration.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      # Tracks the supported Node.js line (22).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: pip
     directory: /sdks/python
     schedule: { interval: weekly }
+    # The SDK declares minimum versions on purpose; only raise them when the
+    # current range no longer allows the latest release.
+    versioning-strategy: increase-if-necessary
+    groups:
+      python-dev-tooling:
+        patterns: ["*"]
+
   - package-ecosystem: docker
     directory: /docker
     schedule: { interval: weekly }
+    ignore:
+      # A major PostgreSQL upgrade breaks existing data volumes.
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: docker-compose
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    groups:
+      github-actions:
+        patterns: ["*"]

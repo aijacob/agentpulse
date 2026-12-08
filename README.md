@@ -281,9 +281,7 @@ AgentPulse is at **v0.1 (alpha)**: the features above work end to end and are co
 
 Contributions are welcome: bug reports, integrations, documentation and fixes. Start with [CONTRIBUTING.md](CONTRIBUTING.md), look for issues labelled `good first issue`, and ask questions in [Discussions](https://github.com/aijacob/agentpulse/discussions). By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-<a href="https://github.com/aijacob/agentpulse/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=aijacob/agentpulse" alt="Contributors to AgentPulse">
-</a>
+Everyone who contributes is listed on the [contributors page](https://github.com/aijacob/agentpulse/graphs/contributors) and credited in the release notes.
 
 ## Support the project
 

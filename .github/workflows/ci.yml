@@ -50,6 +50,9 @@ jobs:
   python:
     name: Python SDK (${{ matrix.python }})
     runs-on: ubuntu-latest
+    # Python 3.9 is end-of-life and no longer offered by actions/setup-python on
+    # the current Ubuntu image, so that one job runs in the official container.
+    container: ${{ matrix.python == '3.9' && 'python:3.9-slim' || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: matrix.python != '3.9'
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
