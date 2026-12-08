@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.data/
+*.pem
+*.key
+
+# Tooling
+coverage/
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json

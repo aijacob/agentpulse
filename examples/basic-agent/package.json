@@ -1,0 +1,9 @@
+{
+  "name": "@agentpulse/example-basic-agent",
+  "private": true,
+  "type": "module",
+  "description": "A simulated support agent instrumented with the AgentPulse TypeScript SDK. Needs no model API key.",
+  "scripts": { "start": "tsx index.ts" },
+  "dependencies": { "@agentpulse/sdk": "workspace:*" },
+  "devDependencies": { "tsx": "^4.23.15", "@types/node": "^22.20.7" }
+}

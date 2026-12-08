@@ -1,0 +1,9 @@
+{
+  "name": "@agentpulse/example-openai-agent",
+  "private": true,
+  "type": "module",
+  "description": "An OpenAI-backed agent instrumented with observeOpenAI. Works with any OpenAI-compatible endpoint.",
+  "scripts": { "start": "tsx index.ts" },
+  "dependencies": { "@agentpulse/sdk": "workspace:*", "openai": "^5.0.0" },
+  "devDependencies": { "tsx": "^4.23.15", "@types/node": "^22.20.7" }
+}

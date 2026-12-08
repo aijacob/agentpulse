@@ -1,0 +1,11 @@
+# Secret scanning configuration (used by the CI gitleaks step).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake secrets in tests that verify redaction"
+paths = [
+  '''apps/web/test/.*\.test\.ts''',
+  '''packages/shared/test/.*\.test\.ts''',
+  '''sdks/python/tests/.*''',
+]

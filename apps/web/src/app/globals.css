@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+ * AgentPulse design tokens.
+ * Dark-first instrument panel: graphite surfaces, hairline borders, one
+ * electric-violet signal colour. Status colours are reserved for status.
+ */
+@theme {
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #0c0d12;
+  --color-panel: #13151c;
+  --color-raised: #1a1d26;
+  --color-hover: #222632;
+  --color-line: #262a36;
+  --color-line-strong: #343a4a;
+
+  --color-fg: #e6e8ee;
+  --color-fg-muted: #9198a8;
+  --color-fg-faint: #636a7b;
+
+  --color-signal: #8b7bff;
+  --color-signal-strong: #a597ff;
+  --color-signal-dim: #2a2550;
+
+  --color-ok: #3fb68b;
+  --color-ok-dim: #13332a;
+  --color-bad: #f0616d;
+  --color-bad-dim: #3a1a20;
+  --color-warn: #e8b04b;
+  --color-warn-dim: #3a2e14;
+  --color-info: #5aa9f0;
+
+  /* Span type colours in the trace waterfall. */
+  --color-span-agent: #8b7bff;
+  --color-span-llm: #5aa9f0;
+  --color-span-tool: #e8b04b;
+  --color-span-function: #c084fc;
+  --color-span-retrieval: #3fb68b;
+  --color-span-http: #94a3b8;
+  --color-span-custom: #7c8597;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+  body {
+    @apply bg-ink text-fg font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: "ss01", "tnum" 0;
+  }
+  ::selection {
+    background: var(--color-signal-dim);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  dialog::backdrop {
+    background: rgb(5 6 10 / 0.7);
+  }
+}

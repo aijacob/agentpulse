@@ -1,0 +1,8 @@
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you build or set up?
+      description: An integration, a dashboard workflow, a deployment recipe. Screenshots welcome (remove private data first).
+    validations:
+      required: true

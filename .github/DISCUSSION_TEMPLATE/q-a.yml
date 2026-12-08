@@ -1,0 +1,13 @@
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do? Include the SDK or integration you use.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AgentPulse version or commit

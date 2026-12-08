@@ -1,0 +1,62 @@
+# AgentPulse: docker compose up -d
+# The dashboard is published on 127.0.0.1 only. See docs/deployment.md before
+# exposing it to a network.
+
+name: agentpulse
+
+services:
+  db:
+    image: postgres:16.16-alpine3.24
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-agentpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agentpulse}
+      POSTGRES_DB: ${POSTGRES_DB:-agentpulse}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+    security_opt: ["no-new-privileges:true"]
+
+  web:
+    image: agentpulse:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-agentpulse}:${POSTGRES_PASSWORD:-agentpulse}@db:5432/${POSTGRES_DB:-agentpulse}
+      # Optional. When unset, a secret is generated on first start and kept in the data volume.
+      AGENTPULSE_SECRET: ${AGENTPULSE_SECRET:-}
+      APP_URL: ${APP_URL:-}
+      AGENTPULSE_ALLOW_SIGNUP: ${AGENTPULSE_ALLOW_SIGNUP:-first-user}
+      AGENTPULSE_TRUST_PROXY: ${AGENTPULSE_TRUST_PROXY:-false}
+      SMTP_URL: ${SMTP_URL:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    ports:
+      - "127.0.0.1:${AGENTPULSE_PORT:-3000}:3000"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/apps/web/.next/cache
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal, public]
+
+volumes:
+  pgdata:
+  data:
+
+networks:
+  internal:
+    internal: true
+  public:

@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like AgentPulse to do, and what problem does it solve for you?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: How you run agents today
+      description: Frameworks, providers, scale. This helps prioritise.
