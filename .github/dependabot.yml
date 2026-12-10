@@ -22,6 +22,10 @@ updates:
       # Tracks the supported Node.js line (22).
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # The OpenAI wrappers and example target openai v5; a new major needs a
+      # tested migration of the wrapper, not an automatic bump.
+      - dependency-name: "openai"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: pip
     directory: /sdks/python
