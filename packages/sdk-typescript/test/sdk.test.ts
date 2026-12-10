@@ -236,6 +236,21 @@ describe("integrations", () => {
     expect(server.events().filter((e) => e.type === "trace").at(-1)!.body.status).toBe("error");
   });
 
+  it("does not treat look-alike hosts as OpenAI or Azure", async () => {
+    const providerFor = async (baseURL: string) => {
+      const server = fakeServer();
+      const pulse = client(server);
+      const fake = { baseURL, chat: { completions: { create: async (_p?: unknown) => ({ model: "m", choices: [] }) } } };
+      await observeOpenAI(fake, pulse).chat.completions.create({ model: "m" } as never);
+      await pulse.flush();
+      return server.events().find((e) => e.type === "span")!.body.provider;
+    };
+    expect(await providerFor("https://api.openai.com/v1")).toBe("openai");
+    expect(await providerFor("https://myres.openai.azure.com/openai")).toBe("azure-openai");
+    expect(await providerFor("https://api.evilopenai.com/v1")).toBe("evilopenai.com");
+    expect(await providerFor("https://notazure.com/v1")).toBe("notazure.com");
+  });
+
   it("ends streaming spans when the stream is consumed", async () => {
     const server = fakeServer();
     const pulse = client(server);

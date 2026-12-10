@@ -272,3 +272,23 @@ def test_anthropic_cache_tokens():
     llm = next(s for s in server.spans() if s["type"] == "llm")
     assert llm["usage"] == {"promptTokens": 15, "completionTokens": 2}
     assert llm["metadata"]["stop_reason"] == "end_turn"
+
+
+@pytest.mark.parametrize(
+    "base_url,expected",
+    [
+        ("https://api.openai.com/v1", "openai"),
+        ("https://myres.openai.azure.com/openai", "azure-openai"),
+        ("https://api.evilopenai.com/v1", "evilopenai.com"),
+        ("https://notazure.com/v1", "notazure.com"),
+    ],
+)
+def test_openai_provider_ignores_look_alike_hosts(base_url: str, expected: str) -> None:
+    from agentpulse.integrations.openai import _provider
+
+    class Client:
+        pass
+
+    c = Client()
+    c.base_url = base_url  # type: ignore[attr-defined]
+    assert _provider(c) == expected

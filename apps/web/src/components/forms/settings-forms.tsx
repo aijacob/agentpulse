@@ -417,9 +417,13 @@ export function ProjectsPanel({ orgId, canCreate }: { orgId: string; canCreate: 
   );
 }
 
+const EXPORT_RANGES = ["24h", "7d", "30d"] as const;
+type ExportRange = (typeof EXPORT_RANGES)[number];
+const isExportRange = (value: string): value is ExportRange => (EXPORT_RANGES as readonly string[]).includes(value);
+
 export function DataPanel({ projectId, canExport, canDelete }: { projectId: string; canExport: boolean; canDelete: boolean }) {
   const { pending, run, note } = useAction();
-  const [range, setRange] = useState("30d");
+  const [range, setRange] = useState<ExportRange>("30d");
   const [confirmAll, setConfirmAll] = useState(false);
   if (!canExport && !canDelete) return <p className="text-[13px] text-fg-faint">Only admins can export or delete data.</p>;
   return (
@@ -427,13 +431,13 @@ export function DataPanel({ projectId, canExport, canDelete }: { projectId: stri
       {canExport ? (
         <div className="flex flex-wrap items-end gap-3">
           <Field label="Export traces with spans (NDJSON)" htmlFor="exp-range">
-            <Select id="exp-range" value={range} onChange={(e) => setRange(e.target.value)} className="w-48">
+            <Select id="exp-range" value={range} onChange={(e) => setRange(isExportRange(e.target.value) ? e.target.value : "30d")} className="w-48">
               <option value="24h">Last 24 hours</option>
               <option value="7d">Last 7 days</option>
               <option value="30d">Last 30 days</option>
             </Select>
           </Field>
-          <a href={`/api/projects/${projectId}/export?range=${range}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line-strong bg-raised px-3 text-[13px] hover:bg-hover" download>
+          <a href={`/api/projects/${encodeURIComponent(projectId)}/export?range=${encodeURIComponent(range)}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line-strong bg-raised px-3 text-[13px] hover:bg-hover" download>
             <Download className="size-4" /> Download export
           </a>
         </div>

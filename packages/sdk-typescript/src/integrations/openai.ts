@@ -27,13 +27,18 @@ interface Usage {
 
 const WRAPPED = Symbol.for("agentpulse.wrapped");
 
+/** True for `domain` itself or any subdomain of it, never for look-alikes such as `evilopenai.com`. */
+function isHostOrSubdomain(host: string, domain: string): boolean {
+  return host === domain || host.endsWith(`.${domain}`);
+}
+
 function detectProvider(client: unknown): string {
   const baseURL = (client as { baseURL?: string })?.baseURL;
   if (!baseURL) return "openai";
   try {
-    const host = new URL(baseURL).hostname;
-    if (host.endsWith("openai.com")) return "openai";
-    if (host.endsWith("azure.com")) return "azure-openai";
+    const host = new URL(baseURL).hostname.toLowerCase();
+    if (isHostOrSubdomain(host, "openai.com")) return "openai";
+    if (isHostOrSubdomain(host, "azure.com")) return "azure-openai";
     return host.replace(/^api\./, "");
   } catch {
     return "openai";

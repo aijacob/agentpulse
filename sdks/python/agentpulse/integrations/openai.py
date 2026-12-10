@@ -24,14 +24,19 @@ T = TypeVar("T")
 _PARAMS = ("temperature", "max_tokens", "max_completion_tokens", "max_output_tokens", "top_p", "tool_choice", "stream")
 
 
+def _is_host_or_subdomain(host: str, domain: str) -> bool:
+    """True for ``domain`` itself or a subdomain, never for look-alikes such as ``evilopenai.com``."""
+    return host == domain or host.endswith("." + domain)
+
+
 def _provider(client: Any) -> str:
     base = str(getattr(client, "base_url", "") or "")
     if not base:
         return "openai"
-    host = urlparse(base).hostname or ""
-    if host.endswith("openai.com"):
+    host = (urlparse(base).hostname or "").lower()
+    if _is_host_or_subdomain(host, "openai.com"):
         return "openai"
-    if host.endswith("azure.com"):
+    if _is_host_or_subdomain(host, "azure.com"):
         return "azure-openai"
     return host[4:] if host.startswith("api.") else (host or "openai")
 
