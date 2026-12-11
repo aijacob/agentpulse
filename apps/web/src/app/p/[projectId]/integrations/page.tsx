@@ -97,10 +97,10 @@ export default async function IntegrationsPage({ params }: { params: Promise<{ p
         </Panel>
 
         <div className="grid gap-4 xl:grid-cols-2">
-          <Panel title="TypeScript" description={s.tsInstall}>
+          <Panel title="TypeScript" description={<span className="break-words">{s.tsInstall}</span>}>
             <CodeBlock code={s.ts} language="TypeScript" />
           </Panel>
-          <Panel title="Python" description={s.pyInstall}>
+          <Panel title="Python" description={<span className="break-words">{s.pyInstall}</span>}>
             <CodeBlock code={s.py} language="Python" />
           </Panel>
           <Panel title="OpenAI (TypeScript)">

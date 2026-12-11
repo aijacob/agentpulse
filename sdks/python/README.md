@@ -13,12 +13,12 @@ Requires Python 3.9 or newer.
 ## Install
 
 ```bash
-pip install agentpulse
+pip install "agentpulse @ git+https://github.com/aijacob/agentpulse#subdirectory=sdks/python"
 # with the LangChain integration
-pip install "agentpulse[langchain]"
+pip install "agentpulse[langchain] @ git+https://github.com/aijacob/agentpulse#subdirectory=sdks/python"
 ```
 
-Until the package is published to PyPI, install it from a checkout: `pip install ./sdks/python`.
+From a checkout of this repository, `pip install ./sdks/python` does the same. The name `agentpulse` on PyPI belongs to a different project, so do not install it with a bare `pip install agentpulse`.
 
 ## Quick start
 

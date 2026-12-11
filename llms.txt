@@ -10,7 +10,7 @@ Key facts:
 - HTTP ingestion API: `POST /api/v1/ingest` with a project API key.
 - Costs: provider-reported and estimated costs are stored separately; estimates use model prices configured per project (no prices are bundled).
 - Privacy: server-side redaction before storage, optional payload capture, retention, export and delete.
-- Status: v0.1 alpha. npm and PyPI packages are not published yet; install the SDKs from the repository.
+- Status: v0.1 alpha. npm and PyPI packages are not published yet; install the SDKs from the repository (the `agentpulse` name on PyPI belongs to a different project).
 
 ## Docs
 

@@ -135,8 +135,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and the development database.
 
 ### TypeScript
 
+`@agentpulse/sdk` is not on npm yet, so build it from this repository and install the packed file. Imports stay the same once it is published.
+
 ```bash
-npm install @agentpulse/sdk
+git clone --depth 1 https://github.com/aijacob/agentpulse
+cd agentpulse/packages/sdk-typescript
+npm install && npm run build && npm pack   # writes agentpulse-sdk-0.1.0.tgz
+cd /path/to/your-project
+npm install /path/to/agentpulse/packages/sdk-typescript/agentpulse-sdk-0.1.0.tgz
 ```
 
 ```ts
@@ -165,8 +171,10 @@ Spans created anywhere inside a trace, including nested async calls, become its 
 ### Python
 
 ```bash
-pip install agentpulse
+pip install "agentpulse @ git+https://github.com/aijacob/agentpulse#subdirectory=sdks/python"
 ```
+
+The name `agentpulse` on PyPI belongs to a different project, so install from this repository as shown rather than with a bare `pip install agentpulse`.
 
 ```python
 from agentpulse import AgentPulse
@@ -188,9 +196,6 @@ pulse.shutdown()
 ```
 
 Decorators, `async`, OpenAI, Anthropic and LangChain integrations: [sdks/python/README.md](sdks/python/README.md).
-
-> [!NOTE]
-> The SDK packages are not published to npm or PyPI yet. Until they are, install from this repository: `pnpm --filter @agentpulse/sdk build` and `pip install ./sdks/python`.
 
 ## Integrations
 

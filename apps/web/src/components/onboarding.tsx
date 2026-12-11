@@ -113,7 +113,7 @@ export function Onboarding({ projectId, orgId, endpoint, canManageKeys }: { proj
               </button>
             ))}
           </div>
-          {active.install ? <p className="mb-2 font-mono text-[12px] text-fg-muted">{active.install}</p> : null}
+          {active.install ? <p className="mb-2 font-mono text-[12px] break-words text-fg-muted">{active.install}</p> : null}
           <CodeBlock code={active.code} language={active.lang} />
         </Step>
         <Step n={3} title="Run it and watch the first trace arrive" done={received}>

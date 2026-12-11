@@ -1,7 +1,8 @@
 export function snippets(endpoint: string, apiKey = "ap_live_…") {
   return {
     envFile: `AGENTPULSE_API_KEY=${apiKey}\nAGENTPULSE_ENDPOINT=${endpoint}`,
-    tsInstall: "npm install @agentpulse/sdk",
+    tsInstall:
+      "Not on npm yet: build and pack it from github.com/aijacob/agentpulse (packages/sdk-typescript/README.md)",
     ts: `import { AgentPulse } from "@agentpulse/sdk";
 
 const pulse = new AgentPulse({
@@ -38,7 +39,8 @@ import { observeAnthropic } from "@agentpulse/sdk/anthropic";
 
 const anthropic = observeAnthropic(new Anthropic(), pulse);
 // anthropic.messages.create(...) calls are now recorded as LLM spans.`,
-    pyInstall: "pip install agentpulse",
+    pyInstall:
+      'pip install "agentpulse @ git+https://github.com/aijacob/agentpulse#subdirectory=sdks/python"',
     py: `from agentpulse import AgentPulse
 
 pulse = AgentPulse()  # reads AGENTPULSE_API_KEY and AGENTPULSE_ENDPOINT (${endpoint})

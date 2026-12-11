@@ -34,4 +34,6 @@ The release workflow builds and tests everything again, builds the Docker image,
 - [ ] Publish SDKs (manual until automated):
   - `pnpm --filter @agentpulse/sdk build && cd packages/sdk-typescript && npm publish --access public --provenance`
   - `cd sdks/python && python -m build && twine upload dist/*`
+  - Before the first PyPI upload: the name `agentpulse` on PyPI is taken by an unrelated project, so this upload is rejected. Pick a free distribution name in `sdks/python/pyproject.toml` (the import name `agentpulse` can stay), then update the install lines in the README, `sdks/python/README.md`, `docs/integrations/langchain.md` and `apps/web/src/lib/snippets.ts`.
+  - Before the first npm publish: make sure you own the `@agentpulse` scope on npm (create the organization if it is free).
 - [ ] Announce in Discussions.
