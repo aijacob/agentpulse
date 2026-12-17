@@ -6,8 +6,8 @@ Record every OpenAI API call your agent makes as an LLM span: model, prompt and 
 
 ```ts
 import OpenAI from "openai";
-import { AgentPulse } from "@agentpulse/sdk";
-import { observeOpenAI } from "@agentpulse/sdk/openai";
+import { AgentPulse } from "@aijacob/agentpulse";
+import { observeOpenAI } from "@aijacob/agentpulse/openai";
 
 const pulse = new AgentPulse(); // AGENTPULSE_API_KEY, AGENTPULSE_ENDPOINT
 const openai = observeOpenAI(new OpenAI(), pulse);

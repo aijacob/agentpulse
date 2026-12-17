@@ -4,6 +4,10 @@ All notable changes to AgentPulse are documented here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+
+- The TypeScript SDK is published on npm as `@aijacob/agentpulse` (was `@agentpulse/sdk`) and the Python SDK on PyPI as `aijacob-agentpulse` (imports as `agentpulse`).
+
 ### Added
 
 - First public version, prepared for v0.1.0. Not yet tagged or released.

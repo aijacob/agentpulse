@@ -14,10 +14,10 @@
   },
   "scripts": {
     "dev": "pnpm --filter @agentpulse/web dev",
-    "build": "pnpm --filter @agentpulse/sdk build && pnpm --filter @agentpulse/web build",
-    "typecheck": "pnpm --filter @agentpulse/shared --filter @agentpulse/database --filter @agentpulse/sdk --filter @agentpulse/web typecheck",
+    "build": "pnpm --filter @aijacob/agentpulse build && pnpm --filter @agentpulse/web build",
+    "typecheck": "pnpm --filter @agentpulse/shared --filter @agentpulse/database --filter @aijacob/agentpulse --filter @agentpulse/web typecheck",
     "lint": "eslint apps/web/src apps/web/test packages examples --max-warnings=0",
-    "test": "pnpm --filter @agentpulse/shared --filter @agentpulse/sdk --filter @agentpulse/web test",
+    "test": "pnpm --filter @agentpulse/shared --filter @aijacob/agentpulse --filter @agentpulse/web test",
     "db:generate": "pnpm --filter @agentpulse/database generate",
     "db:migrate": "pnpm --filter @agentpulse/database migrate",
     "format": "prettier --write ."

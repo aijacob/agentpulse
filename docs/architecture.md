@@ -8,7 +8,7 @@ This document describes how AgentPulse is put together, why it is built this way
  ┌──────────────────────────┐        ┌──────────────────────────────────────────────┐
  │ Your AI application      │        │ AgentPulse server (apps/web, Next.js)        │
  │                          │  HTTPS │                                              │
- │  @agentpulse/sdk (TS)    ├───────►│  /api/v1/ingest      native batch ingestion  │
+ │  @aijacob/agentpulse (TS)    ├───────►│  /api/v1/ingest      native batch ingestion  │
  │  agentpulse (Python)     │        │  /api/v1/otlp/v1/traces  OTLP/HTTP JSON      │
  │  any OTel GenAI exporter │        │        │                                     │
  └──────────────────────────┘        │        ▼                                     │
@@ -33,7 +33,7 @@ AgentPulse ships as **one service plus PostgreSQL**. The Next.js app serves the 
 | `apps/web` | `@agentpulse/web` | Dashboard UI, REST API, ingestion, SSE, worker |
 | `packages/database` | `@agentpulse/database` | Drizzle schema, SQL migrations, DB client |
 | `packages/shared` | `@agentpulse/shared` | Ingestion contract (zod), redaction, cost maths, shared types |
-| `packages/sdk-typescript` | `@agentpulse/sdk` | TypeScript/JavaScript SDK plus OpenAI and Anthropic wrappers |
+| `packages/sdk-typescript` | `@aijacob/agentpulse` | TypeScript/JavaScript SDK plus OpenAI and Anthropic wrappers |
 | `sdks/python` | `agentpulse` | Python SDK plus OpenAI, Anthropic and LangChain integrations |
 | `examples/*` | | Runnable example agents |
 | `docker/` | | Production Dockerfile |

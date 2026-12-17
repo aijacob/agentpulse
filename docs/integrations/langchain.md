@@ -15,7 +15,7 @@ Errors in any run are recorded on its span and on the trace.
 ## Install
 
 ```bash
-pip install "agentpulse[langchain] @ git+https://github.com/aijacob/agentpulse#subdirectory=sdks/python"
+pip install "aijacob-agentpulse[langchain]"
 # or, from a checkout: pip install ./sdks/python langchain-core
 ```
 

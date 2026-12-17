@@ -9,7 +9,7 @@ export AGENTPULSE_ENDPOINT=http://localhost:3000
 
 | Example | Run | Needs a model API key |
 | --- | --- | --- |
-| `basic-agent` (TypeScript) | `pnpm install && pnpm --filter @agentpulse/sdk build && pnpm --filter @agentpulse/example-basic-agent start` | No |
+| `basic-agent` (TypeScript) | `pnpm install && pnpm --filter @aijacob/agentpulse build && pnpm --filter @agentpulse/example-basic-agent start` | No |
 | `openai-agent` (TypeScript) | `OPENAI_API_KEY=... pnpm --filter @agentpulse/example-openai-agent start` | Yes (OpenAI or compatible) |
 | `python-agent` | `pip install ./sdks/python && python examples/python-agent/agent.py` | No |
 | `langchain-agent` | `pip install ./sdks/python langchain-core && python examples/langchain-agent/agent.py` | No (optional with `OPENAI_API_KEY` and `langchain-openai`) |
