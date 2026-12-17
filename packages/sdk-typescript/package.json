@@ -1,5 +1,5 @@
 {
-  "name": "@agentpulse/sdk",
+  "name": "@aijacob/agentpulse",
   "version": "0.1.0",
   "description": "TypeScript SDK for AgentPulse: trace AI agents, LLM calls and tool calls, record tokens and costs, with OpenAI and Anthropic integrations and async context propagation.",
   "license": "Apache-2.0",

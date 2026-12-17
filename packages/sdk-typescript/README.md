@@ -1,4 +1,4 @@
-# @agentpulse/sdk
+# @aijacob/agentpulse
 
 TypeScript and JavaScript SDK for [AgentPulse](https://github.com/aijacob/agentpulse), open-source observability for AI agents and LLM applications.
 
@@ -11,22 +11,16 @@ Requires Node.js 18.17 or newer (or another runtime with `fetch`, `crypto.getRan
 
 ## Install
 
-`@agentpulse/sdk` is not on npm yet. Build it from the repository and install the packed file:
-
 ```bash
-git clone --depth 1 https://github.com/aijacob/agentpulse
-cd agentpulse/packages/sdk-typescript
-npm install && npm run build && npm pack   # writes agentpulse-sdk-0.1.0.tgz
-cd /path/to/your-project
-npm install /path/to/agentpulse/packages/sdk-typescript/agentpulse-sdk-0.1.0.tgz
+npm install @aijacob/agentpulse
 ```
 
-Inside this monorepo, `pnpm --filter @agentpulse/sdk build` builds it in place.
+Inside this monorepo, `pnpm --filter @aijacob/agentpulse build` builds it in place.
 
 ## Quick start
 
 ```ts
-import { AgentPulse } from "@agentpulse/sdk";
+import { AgentPulse } from "@aijacob/agentpulse";
 
 const pulse = new AgentPulse({
   apiKey: process.env.AGENTPULSE_API_KEY,
@@ -75,7 +69,7 @@ await agent.trace(async (trace) => {
 
 ```ts
 import OpenAI from "openai";
-import { observeOpenAI } from "@agentpulse/sdk/openai";
+import { observeOpenAI } from "@aijacob/agentpulse/openai";
 
 const openai = observeOpenAI(new OpenAI(), pulse);
 // chat.completions.create, responses.create and embeddings.create become LLM spans,
@@ -84,7 +78,7 @@ const openai = observeOpenAI(new OpenAI(), pulse);
 
 ```ts
 import Anthropic from "@anthropic-ai/sdk";
-import { observeAnthropic } from "@agentpulse/sdk/anthropic";
+import { observeAnthropic } from "@aijacob/agentpulse/anthropic";
 
 const anthropic = observeAnthropic(new Anthropic(), pulse); // messages.create, including streams
 ```

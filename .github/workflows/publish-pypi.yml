@@ -1,0 +1,53 @@
+name: publish-pypi
+
+# Publishes the Python SDK (sdks/python) to PyPI as aijacob-agentpulse.
+# Uses PyPI Trusted Publishing (GitHub OIDC): no API token is stored anywhere.
+# The trusted publisher on pypi.org is aijacob/agentpulse + publish-pypi.yml + environment "pypi".
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdks/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Smoke-test the wheel
+        run: |
+          pip install dist/*.whl
+          python -c "import agentpulse; print(agentpulse.__version__)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: sdks/python/dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/aijacob-agentpulse/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

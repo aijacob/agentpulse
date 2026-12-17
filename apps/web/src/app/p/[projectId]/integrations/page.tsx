@@ -13,7 +13,7 @@ import { LocalTime } from "@/components/local-time";
 export const metadata = { title: "Integrations" };
 
 const CATALOG: { name: string; language: string; status: "available" | "planned"; how: string }[] = [
-  { name: "TypeScript SDK", language: "TypeScript", status: "available", how: "@agentpulse/sdk" },
+  { name: "TypeScript SDK", language: "TypeScript", status: "available", how: "@aijacob/agentpulse" },
   { name: "Python SDK", language: "Python", status: "available", how: "agentpulse" },
   { name: "OpenAI SDK", language: "TypeScript, Python", status: "available", how: "observeOpenAI / observe_openai" },
   { name: "Anthropic SDK", language: "TypeScript, Python", status: "available", how: "observeAnthropic / observe_anthropic" },

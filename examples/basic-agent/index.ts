@@ -4,7 +4,7 @@
  *
  *   AGENTPULSE_API_KEY=ap_live_... AGENTPULSE_ENDPOINT=http://localhost:3000 pnpm start
  */
-import { AgentPulse } from "@agentpulse/sdk";
+import { AgentPulse } from "@aijacob/agentpulse";
 
 const pulse = new AgentPulse({ environment: "development" });
 if (!pulse.enabled) {

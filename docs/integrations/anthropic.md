@@ -6,8 +6,8 @@ Record every Anthropic Messages API call as an LLM span with model, tokens, late
 
 ```ts
 import Anthropic from "@anthropic-ai/sdk";
-import { AgentPulse } from "@agentpulse/sdk";
-import { observeAnthropic } from "@agentpulse/sdk/anthropic";
+import { AgentPulse } from "@aijacob/agentpulse";
+import { observeAnthropic } from "@aijacob/agentpulse/anthropic";
 
 const pulse = new AgentPulse();
 const anthropic = observeAnthropic(new Anthropic(), pulse);

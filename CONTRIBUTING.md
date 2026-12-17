@@ -20,7 +20,7 @@ For larger changes, open an issue first so the approach can be agreed before you
 | `apps/web` | Next.js app: dashboard, REST API, ingestion, SSE, worker |
 | `packages/database` | Drizzle schema and SQL migrations |
 | `packages/shared` | Ingestion contract, redaction, cost and time helpers |
-| `packages/sdk-typescript` | `@agentpulse/sdk` |
+| `packages/sdk-typescript` | `@aijacob/agentpulse` |
 | `sdks/python` | `agentpulse` Python SDK |
 | `examples/` | Runnable examples |
 | `docs/` | Documentation |

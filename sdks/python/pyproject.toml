@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentpulse"
+name = "aijacob-agentpulse"
 version = "0.1.0"
 description = "Python SDK for AgentPulse: open-source, self-hosted observability for AI agents and LLM apps. Trace agents, LLM and tool calls, tokens and costs. OpenAI, Anthropic, LangChain and LangGraph integrations."
 readme = "README.md"

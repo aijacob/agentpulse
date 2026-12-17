@@ -5,8 +5,8 @@
  *   # optional: OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_MODEL=...
  */
 import OpenAI from "openai";
-import { AgentPulse } from "@agentpulse/sdk";
-import { observeOpenAI } from "@agentpulse/sdk/openai";
+import { AgentPulse } from "@aijacob/agentpulse";
+import { observeOpenAI } from "@aijacob/agentpulse/openai";
 
 if (!process.env.OPENAI_API_KEY) {
   console.error("Set OPENAI_API_KEY to run this example. For a version without a model key, run examples/basic-agent.");

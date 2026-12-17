@@ -3,7 +3,7 @@ export function snippets(endpoint: string, apiKey = "ap_live_…") {
     envFile: `AGENTPULSE_API_KEY=${apiKey}\nAGENTPULSE_ENDPOINT=${endpoint}`,
     tsInstall:
       "Not on npm yet: build and pack it from github.com/aijacob/agentpulse (packages/sdk-typescript/README.md)",
-    ts: `import { AgentPulse } from "@agentpulse/sdk";
+    ts: `import { AgentPulse } from "@aijacob/agentpulse";
 
 const pulse = new AgentPulse({
   apiKey: process.env.AGENTPULSE_API_KEY,
@@ -22,8 +22,8 @@ const answer = await agent.trace(async (trace) => {
 
 await pulse.shutdown(); // flush before the process exits`,
     tsOpenAI: `import OpenAI from "openai";
-import { AgentPulse } from "@agentpulse/sdk";
-import { observeOpenAI } from "@agentpulse/sdk/openai";
+import { AgentPulse } from "@aijacob/agentpulse";
+import { observeOpenAI } from "@aijacob/agentpulse/openai";
 
 const pulse = new AgentPulse({ apiKey: process.env.AGENTPULSE_API_KEY, endpoint: "${endpoint}" });
 const openai = observeOpenAI(new OpenAI(), pulse);
@@ -35,12 +35,12 @@ await agent.trace(async () => {
   await openai.chat.completions.create({ model: "gpt-4o-mini", messages: [{ role: "user", content: "Hi" }] });
 });`,
     tsAnthropic: `import Anthropic from "@anthropic-ai/sdk";
-import { observeAnthropic } from "@agentpulse/sdk/anthropic";
+import { observeAnthropic } from "@aijacob/agentpulse/anthropic";
 
 const anthropic = observeAnthropic(new Anthropic(), pulse);
 // anthropic.messages.create(...) calls are now recorded as LLM spans.`,
     pyInstall:
-      'pip install "agentpulse @ git+https://github.com/aijacob/agentpulse#subdirectory=sdks/python"',
+      'pip install aijacob-agentpulse',
     py: `from agentpulse import AgentPulse
 
 pulse = AgentPulse()  # reads AGENTPULSE_API_KEY and AGENTPULSE_ENDPOINT (${endpoint})
