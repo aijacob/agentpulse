@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Docker image
         run: docker build -f docker/Dockerfile -t agentpulse:${{ github.ref_name }} .
       - name: Generate SBOM (SPDX)
