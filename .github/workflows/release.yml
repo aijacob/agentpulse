@@ -28,6 +28,7 @@ jobs:
           image: agentpulse:${{ github.ref_name }}
           format: spdx-json
           output-file: agentpulse-${{ github.ref_name }}.spdx.json
+          upload-release-assets: false # the next step attaches it
       - name: Attach the SBOM, or create a draft release
         env:
           GH_TOKEN: ${{ github.token }}
