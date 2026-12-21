@@ -51,3 +51,6 @@ jobs:
           path: dist/
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # A version that is already on PyPI is skipped instead of failing the run.
+          skip-existing: true
