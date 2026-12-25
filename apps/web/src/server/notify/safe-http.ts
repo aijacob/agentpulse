@@ -57,6 +57,12 @@ export function postJson(url: string, payload: unknown, headers: Record<string, 
   const allowPrivate = env().AGENTPULSE_ALLOW_PRIVATE_WEBHOOKS;
   if (target.protocol === "http:" && !allowPrivate) return Promise.reject(new Error("Plain http webhooks are only allowed when AGENTPULSE_ALLOW_PRIVATE_WEBHOOKS=true"));
 
+  // Node skips the lookup below when the host is already an address, so those are checked here.
+  const literal = target.hostname.replace(/^\[|\]$/g, "");
+  if (!allowPrivate && net.isIP(literal) && isBlockedAddress(literal)) {
+    return Promise.reject(new Error(`Destination ${literal} is a private or reserved address`));
+  }
+
   const body = JSON.stringify(payload);
   const lookup: net.LookupFunction = (hostname, options, callback) => {
     dns.lookup(hostname, { ...options, all: false }, (error, address, family) => {
