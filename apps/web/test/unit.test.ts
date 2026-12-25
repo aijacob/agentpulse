@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { convertOtlp, normalizeOtlpId } from "@/server/ingest/otlp";
-import { isBlockedAddress } from "@/server/notify/safe-http";
+import { isBlockedAddress, postJson } from "@/server/notify/safe-http";
 import { RateLimiter } from "@/server/http/ratelimit";
 import { nextAttemptDelayMs } from "@/server/notify/deliver";
 import { describeRule, ruleConfigSchemas } from "@/server/alerts/rules";
@@ -125,5 +125,12 @@ describe("crypto and roles", () => {
     expect(can("member", "manageKeys")).toBe(false);
     expect(can("viewer", "read")).toBe(true);
     expect(can("owner", "manageProjects")).toBe(true);
+  });
+});
+
+describe("webhook destinations given as an address", () => {
+  // Node never calls the DNS lookup for these, so the check there can't see them.
+  it.each(["https://127.0.0.1/", "https://10.0.0.5/hook", "https://169.254.169.254/", "https://[::1]/", "https://[::ffff:7f00:1]/", "https://2130706433/", "https://0x7f.1/"])("refuses %s", async (url) => {
+    await expect(postJson(url, {}, {}, 500)).rejects.toThrow(/private or reserved/);
   });
 });

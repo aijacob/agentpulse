@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build Docker image
-        run: docker build -f docker/Dockerfile -t agentpulse:${{ github.ref_name }} .
+        run: docker build -f docker/Dockerfile -t "agentpulse:$GITHUB_REF_NAME" .
       - name: Generate SBOM (SPDX)
         uses: anchore/sbom-action@v0
         with:

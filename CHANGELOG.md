@@ -8,6 +8,10 @@ All notable changes to AgentPulse are documented here. The format follows [Keep 
 
 - The TypeScript SDK is published on npm as `@aijacob/agentpulse` (was `@agentpulse/sdk`) and the Python SDK on PyPI as `aijacob-agentpulse` (imports as `agentpulse`).
 
+### Security
+
+- Webhook, Slack and Discord channels refuse a destination written as a private or reserved IP address. The existing check ran during the DNS lookup, which Node skips when the host is already an address.
+
 ### Added
 
 - First public version, prepared for v0.1.0. Not yet tagged or released.
