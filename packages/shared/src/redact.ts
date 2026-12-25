@@ -63,7 +63,7 @@ const SECRET_PATTERNS: Pattern[] = [
 
 const EMAIL_PATTERN: Pattern = {
   name: "email",
-  regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
+  regex: /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
   replace: () => "[EMAIL]",
 };
 
