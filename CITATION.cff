@@ -11,7 +11,7 @@ repository-code: "https://github.com/aijacob/agentpulse"
 url: "https://github.com/aijacob/agentpulse"
 license: Apache-2.0
 version: 0.1.1
-date-released: 2026-12-26
+date-released: 2026-12-28
 keywords:
   - ai-agents
   - agent-observability

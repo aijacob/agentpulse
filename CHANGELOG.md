@@ -4,7 +4,7 @@ All notable changes to AgentPulse are documented here. The format follows [Keep 
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-26
+## [0.1.1] - 2026-12-28
 
 The server only. The TypeScript and Python SDKs have no changes and stay at 0.1.0.
 
