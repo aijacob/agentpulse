@@ -4,13 +4,27 @@ All notable changes to AgentPulse are documented here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
+The server only. The TypeScript and Python SDKs have no changes and stay at 0.1.0.
+
+### Security
+
+- Webhook, Slack and Discord channels refuse a destination written as a private or reserved IP address. The existing check ran during the DNS lookup, which Node skips when the host is already an address.
+
+### Fixed
+
+- Email redaction stays quick on one long unbroken word, such as encoded data. It used to hold up the server for everyone. It also redacts the leading punctuation of an address.
+
+## [0.1.0] - 2026-12-21
+
 ### Changed
 
 - The TypeScript SDK is published on npm as `@aijacob/agentpulse` (was `@agentpulse/sdk`) and the Python SDK on PyPI as `aijacob-agentpulse` (imports as `agentpulse`).
 
 ### Added
 
-- First public version, prepared for v0.1.0. Not yet tagged or released.
+- First public version.
 - Self-hosted server (Next.js + PostgreSQL) with Docker Compose deployment.
 - Ingestion: batch JSON API (`/api/v1/ingest`) and OTLP/HTTP JSON (`/api/v1/otlp/v1/traces`) with GenAI semantic conventions; idempotent upserts; per-key rate limits and body size limits.
 - Server-side redaction, payload capture switch, payload truncation, retention, export (NDJSON) and deletion.

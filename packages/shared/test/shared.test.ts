@@ -63,6 +63,15 @@ describe("redact", () => {
     expect(input.nested[0]?.password).toBe("hunter2");
   });
 
+  it("redacts emails, and stays quick on one endless word", () => {
+    const emails = { ...opts, redactEmails: true };
+    expect(redact("mail .jo.b-c@old-port.ae, a%b@x.co", emails)).toBe("mail [EMAIL], [EMAIL]");
+    const start = Date.now();
+    redact("a-".repeat(150_000), emails);
+    redact("a.".repeat(150_000), emails);
+    expect(Date.now() - start).toBeLessThan(5_000);
+  });
+
   it("redacts secret patterns inside strings", () => {
     const text =
       "key sk-abcdefghijklmnopqrstuvwx and Bearer eyJhbGciOiJIUzI1NiJ9.payloadpart.signaturepart card 4242 4242 4242 4242 ok";
