@@ -1,5 +1,7 @@
 # One grouped pull request per ecosystem per week, so updates arrive as a
 # handful of reviewable PRs instead of one email per package.
+# If GitHub says version updates aren't configured, a change to this file on
+# main makes it read the config again.
 version: 2
 updates:
   - package-ecosystem: npm
