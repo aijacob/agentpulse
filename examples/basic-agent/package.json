@@ -5,5 +5,5 @@
   "description": "A simulated support agent instrumented with the AgentPulse TypeScript SDK. Needs no model API key.",
   "scripts": { "start": "tsx index.ts" },
   "dependencies": { "@aijacob/agentpulse": "workspace:*" },
-  "devDependencies": { "tsx": "^4.23.16", "@types/node": "^22.20.8" }
+  "devDependencies": { "tsx": "^4.23.18", "@types/node": "^22.20.8" }
 }
